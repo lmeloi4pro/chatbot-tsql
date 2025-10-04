@@ -1,0 +1,89 @@
+# Configuração do Chatbot T-SQL
+app:
+  name: "Chatbot T-SQL I4PRO"
+  version: "1.0.0"
+  description: "Analisador avançado de procedures T-SQL para desenvolvedores ERP seguros"
+
+# Configurações do servidor
+server:
+  host: "0.0.0.0"
+  port: 8000
+  debug: true
+  reload: true
+
+# Configurações de upload de arquivos
+upload:
+  max_file_size: 10485760  # 10MB em bytes
+  allowed_extensions: [".sql", ".txt"]
+  upload_dir: "uploads"
+  temp_dir: "temp"
+  cleanup_interval: 3600  # 1 hora em segundos
+
+# Configurações do Ollama (IA local)
+ollama:
+  base_url: "http://localhost:11434"
+  model: "codellama:7b"  # Modelo gratuito e eficiente para análise de código
+  timeout: 300  # 5 minutos para análise de procedures grandes
+  max_tokens: 2048
+  temperature: 0.1  # Baixa criatividade para análise técnica precisa
+
+# Configurações de análise T-SQL
+analysis:
+  max_procedure_size: 5242880  # 5MB para procedures muito grandes
+  enable_semantic_analysis: true
+  enable_business_context: true
+  enable_performance_analysis: true
+  enable_security_analysis: true
+
+  # Padrões específicos de seguros a identificar
+  insurance_patterns:
+    - "id_sinistro_tipo"  # Tipos de sinistro
+    - "cd_status_sistema"  # Status do sistema
+    - "nr_fase"  # Fases do processo
+    - "t_regra"  # Regras de negócio
+    - "t_regra_empresa"  # Regras específicas por empresa
+    - "@cd_retorno"  # Códigos de retorno
+    - "@nm_retorno"  # Mensagens de retorno
+
+# Configurações de cache
+cache:
+  type: "redis"  # redis ou memory
+  redis_url: "redis://localhost:6379"
+  ttl: 3600  # 1 hora
+  max_memory: "100mb"
+
+# Configurações de logging
+logging:
+  level: "INFO"
+  format: "json"
+  file: "logs/chatbot.log"
+  max_size: "10 MB"
+  backup_count: 5
+
+# Configurações de monitoramento
+monitoring:
+  enable_sentry: false
+  sentry_dsn: ""
+  enable_metrics: true
+  metrics_port: 9090
+
+# Configurações de segurança
+security:
+  secret_key: "your-secret-key-change-in-production"
+  algorithm: "HS256"
+  access_token_expire_minutes: 30
+  enable_rate_limiting: true
+  requests_per_minute: 60
+
+# Configurações de banco de dados (SQLite para desenvolvimento)
+database:
+  url: "sqlite:///./chatbot.db"
+  echo: false  # Set to true for SQL query logging
+
+# Configurações de desenvolvimento
+development:
+  enable_cors: true
+  cors_origins: ["http://localhost:3000", "http://localhost:8000"]
+  enable_docs: true  # Swagger/OpenAPI docs
+  docs_url: "/docs"
+  redoc_url: "/redoc"

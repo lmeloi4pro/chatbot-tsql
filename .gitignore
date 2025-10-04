@@ -1,0 +1,94 @@
+# Arquivos de ambiente virtual
+venv/
+env/
+ENV/
+.venv/
+.env
+
+# Arquivos de configuração locais
+.env.local
+.env.development.local
+.env.test.local
+.env.production.local
+
+# Arquivos de log
+*.log
+logs/
+*.pid
+*.seed
+*.pid.lock
+
+# Arquivos de cobertura de testes
+.coverage
+htmlcov/
+*.cover
+.hypothesis/
+
+# Arquivos temporários
+*.tmp
+*.temp
+temp/
+tmp/
+
+# Arquivos de upload (exceto .gitkeep)
+uploads/*
+!uploads/.gitkeep
+
+# Arquivos de banco de dados locais
+*.db
+*.sqlite
+*.sqlite3
+
+# Arquivos do sistema operacional
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+Thumbs.db
+
+# Arquivos do IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# Arquivos de distribuição
+dist/
+build/
+*.egg-info/
+
+# Arquivos de cache
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+.cache/
+.pytest_cache/
+.mypy_cache/
+
+# Arquivos de configuração de desenvolvimento
+.dev/
+.development
+
+# Arquivos sensíveis (credenciais, chaves privadas)
+secrets.json
+*.key
+*.pem
+credentials.json
+
+# Arquivos de documentação gerados
+docs/_build/
+*.md.bak
+
+# Arquivos de modelo de IA locais (se baixados)
+models/
+*.bin
+*.model
+
+# Arquivos de configuração específicos do usuário
+config_local.yaml
+settings_local.json

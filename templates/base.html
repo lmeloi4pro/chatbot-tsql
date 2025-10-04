@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}Chatbot T-SQL I4PRO - Analisador Avançado{% endblock %}</title>
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="{{ url_for('static', path='/css/style.css') }}">
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/x-icon" href="{{ url_for('static', path='/images/favicon.ico') }}">
+
+    <!-- Meta tags for SEO -->
+    <meta name="description" content="Analisador avançado de procedures T-SQL com IA para desenvolvedores ERP de seguros">
+    <meta name="keywords" content="T-SQL, SQL Server, análise de código, procedures, ERP seguros, inteligência artificial">
+    <meta name="author" content="I4PRO">
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">
+                    <div class="logo-icon">
+                        <svg width="40" height="40" viewBox="0 0 40 40" fill="none">
+                            <rect width="40" height="40" rx="8" fill="url(#gradient1)"/>
+                            <path d="M12 16L20 12L28 16V24L20 28L12 24V16Z" stroke="white" stroke-width="2" fill="none"/>
+                            <circle cx="20" cy="20" r="3" fill="white"/>
+                            <defs>
+                                <linearGradient id="gradient1" x1="0%" y1="0%" x2="100%" y2="100%">
+                                    <stop offset="0%" stop-color="#30D5C8"/>
+                                    <stop offset="100%" stop-color="#F26522"/>
+                                </linearGradient>
+                            </defs>
+                        </svg>
+                    </div>
+                    <div class="logo-text">
+                        <h1>I4PRO</h1>
+                        <p>Chatbot T-SQL</p>
+                    </div>
+                </div>
+
+                <nav class="nav">
+                    <a href="#analise" class="nav-link">Análise</a>
+                    <a href="#sobre" class="nav-link">Sobre</a>
+                    <a href="#contato" class="nav-link">Contato</a>
+                </nav>
+
+                <div class="header-actions">
+                    <div class="status-indicator" id="aiStatus">
+                        <div class="status-dot"></div>
+                        <span>IA: Verificando...</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="main">
+        {% block content %}{% endblock %}
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>I4PRO Chatbot T-SQL</h3>
+                    <p>Analisador avançado de procedures T-SQL com inteligência artificial para desenvolvedores ERP de seguros.</p>
+                </div>
+
+                <div class="footer-section">
+                    <h4>Tecnologias</h4>
+                    <ul>
+                        <li>FastAPI</li>
+                        <li>Ollama + CodeLlama</li>
+                        <li>Python 3.11+</li>
+                        <li>T-SQL Analysis</li>
+                    </ul>
+                </div>
+
+                <div class="footer-section">
+                    <h4>Recursos</h4>
+                    <ul>
+                        <li>Análise de Complexidade</li>
+                        <li>Detecção de Padrões</li>
+                        <li>Sugestões Inteligentes</li>
+                        <li>Contexto de Seguros</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="footer-bottom">
+                <p>&copy; 2025 I4PRO. Todos os direitos reservados.</p>
+                <p>Versão 1.0.0 | Desenvolvido para análise avançada de T-SQL</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Loading Spinner -->
+    <div class="loading-overlay" id="loadingOverlay">
+        <div class="loading-spinner">
+            <div class="spinner-ring"></div>
+            <div class="spinner-text">
+                <div class="spinner-logo">
+                    <div class="logo-icon">
+                        <svg width="32" height="32" viewBox="0 0 40 40" fill="none">
+                            <rect width="40" height="40" rx="8" fill="url(#gradient2)"/>
+                            <path d="M12 16L20 12L28 16V24L20 28L12 24V16Z" stroke="white" stroke-width="2" fill="none"/>
+                            <circle cx="20" cy="20" r="3" fill="white"/>
+                            <defs>
+                                <linearGradient id="gradient2" x1="0%" y1="0%" x2="100%" y2="100%">
+                                    <stop offset="0%" stop-color="#30D5C8"/>
+                                    <stop offset="100%" stop-color="#F26522"/>
+                                </linearGradient>
+                            </defs>
+                        </svg>
+                    </div>
+                    <span>Analisando com IA...</span>
+                </div>
+                <p class="loading-detail">Aguarde enquanto processamos sua procedure T-SQL</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- JavaScript -->
+    <script src="{{ url_for('static', path='/js/main.js') }}"></script>
+    {% block scripts %}{% endblock %}
+</body>
+</html>

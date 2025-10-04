@@ -1,0 +1,48 @@
+# Core FastAPI and async support (Windows compatible versions)
+fastapi==0.104.1
+uvicorn[standard]==0.24.0
+pydantic==2.4.0
+pydantic-settings==2.0.0
+
+# T-SQL parsing and analysis
+sqlparse==0.4.4
+pyparsing==3.1.1
+
+# AI and ML - Ollama integration
+requests==2.31.0
+aiohttp==3.9.1
+
+# Database and caching
+sqlalchemy==2.0.23
+alembic==1.13.1
+redis==5.0.1
+
+# File handling and security
+python-multipart==0.0.6
+python-dotenv==1.0.0
+aiofiles==23.2.1
+
+# Logging and monitoring
+structlog==23.2.0
+sentry-sdk[fastapi]==1.38.0
+
+# Development and testing (Windows compatible)
+pytest==7.4.3
+pytest-asyncio==0.21.1
+pytest-cov==4.1.0
+httpx==0.25.2
+
+# Code quality and formatting (Windows compatible)
+black==23.11.0
+isort==5.12.0
+flake8==6.1.0
+mypy==1.5.1
+
+# Documentation
+mkdocs==1.5.3
+mkdocs-material==9.4.8
+
+# Utilities
+typer==0.9.0
+rich==13.7.0
+click==8.1.7

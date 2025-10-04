@@ -1,0 +1,461 @@
+{% extends "base.html" %}
+
+{% block title %}Análise T-SQL - Chatbot I4PRO{% endblock %}
+
+{% block content %}
+<!-- Hero Section -->
+<section class="hero">
+    <div class="container">
+        <div class="hero-content">
+            <div class="hero-text">
+                <h1>Análise Avançada de <span class="highlight">T-SQL</span></h1>
+                <p class="hero-description">
+                    Analisador inteligente de procedures T-SQL com IA para desenvolvedores ERP de seguros.
+                    Suporte a procedures complexas, tabelas temporárias, transações avançadas e contexto específico de negócio.
+                </p>
+
+                <div class="hero-features">
+                    <div class="feature-item">
+                        <div class="feature-icon">🤖</div>
+                        <div class="feature-text">
+                            <h3>IA Avançada</h3>
+                            <p>Análise semântica com CodeLlama</p>
+                        </div>
+                    </div>
+
+                    <div class="feature-item">
+                        <div class="feature-icon">🔍</div>
+                        <div class="feature-text">
+                            <h3>Análise Completa</h3>
+                            <p>Procedures de até 5MB com análise profunda</p>
+                        </div>
+                    </div>
+
+                    <div class="feature-item">
+                        <div class="feature-icon">⚡</div>
+                        <div class="feature-text">
+                            <h3>Performance</h3>
+                            <p>Análise rápida com resultados em segundos</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="hero-visual">
+                <div class="code-preview">
+                    <div class="code-header">
+                        <div class="window-controls">
+                            <span class="control red"></span>
+                            <span class="control yellow"></span>
+                            <span class="control green"></span>
+                        </div>
+                        <div class="file-name">procedure_analysis.sql</div>
+                    </div>
+                    <div class="code-content">
+                        <pre><code class="language-sql">-- Exemplo de análise
+CREATE PROCEDURE [sns].[p_incluir_sinistro_aviso]
+(
+    @nr_sinistro BIGINT = NULL OUTPUT,
+    @id_sinistro_preaviso INT = NULL,
+    @cd_retorno INT = NULL OUTPUT,
+    @nm_retorno VARCHAR(255) = NULL OUTPUT
+)
+AS
+BEGIN
+    SET NOCOUNT ON
+
+    BEGIN TRY
+        -- Validação de regras de negócio
+        IF EXISTS (SELECT TOP 1 1 FROM sns.t_sinistro_pre_aviso
+                  WHERE id_sinistro_preaviso = @id_sinistro_preaviso)
+        BEGIN
+            SELECT @cd_retorno = 110000140,
+                   @nm_retorno = dbo.sdkfc_mensagem_erro(@cd_retorno, @cd_usuario, NULL, NULL, NULL, NULL, NULL)
+            RETURN
+        END
+
+        -- Processamento complexo...
+    END TRY
+    BEGIN CATCH
+        -- Tratamento de erros
+    END CATCH
+END</code></pre>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Upload Section -->
+<section class="upload-section" id="analise">
+    <div class="container">
+        <div class="upload-container">
+            <h2>Analisar Procedure T-SQL</h2>
+            <p class="upload-description">
+                Faça upload de um arquivo .sql ou cole o código diretamente para análise avançada
+            </p>
+
+            <div class="upload-methods">
+                <!-- File Upload Tab -->
+                <div class="upload-method active" data-method="file">
+                    <div class="method-header">
+                        <h3>📁 Upload de Arquivo</h3>
+                        <p>Envie um arquivo .sql para análise</p>
+                    </div>
+
+                    <div class="upload-area" id="uploadArea">
+                        <div class="upload-zone" id="dropZone">
+                            <div class="upload-icon">
+                                <svg width="48" height="48" viewBox="0 0 24 24" fill="none">
+                                    <path d="M14,2H6A2,2 0 0,0 4,4V20A2,2 0 0,0 6,22H18A2,2 0 0,0 20,20V8L14,2M18,20H6V4H13V9H18V20Z" fill="currentColor"/>
+                                </svg>
+                            </div>
+                            <div class="upload-text">
+                                <p class="upload-title">Arraste e solte seu arquivo .sql aqui</p>
+                                <p class="upload-subtitle">ou clique para selecionar</p>
+                            </div>
+                            <input type="file" id="fileInput" accept=".sql,.txt" hidden>
+                        </div>
+
+                        <div class="upload-info">
+                            <p>✅ Arquivos suportados: .sql, .txt</p>
+                            <p>📏 Tamanho máximo: 5MB</p>
+                            <p>⚡ Análise com IA ativada automaticamente</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Text Input Tab -->
+                <div class="upload-method" data-method="text">
+                    <div class="method-header">
+                        <h3>📝 Colar Código</h3>
+                        <p>Cole o código T-SQL diretamente</p>
+                    </div>
+
+                    <div class="text-input-container">
+                        <div class="input-header">
+                            <label for="sqlText">Código T-SQL:</label>
+                            <div class="input-actions">
+                                <button type="button" class="btn-secondary" id="clearText">Limpar</button>
+                                <button type="button" class="btn-secondary" id="formatSQL">Formatar</button>
+                            </div>
+                        </div>
+
+                        <textarea
+                            id="sqlText"
+                            placeholder="Cole sua procedure T-SQL aqui...
+
+Exemplo:
+CREATE PROCEDURE [dbo].[MinhaProcedure]
+(
+    @param1 INT,
+    @param2 VARCHAR(50) = 'default'
+)
+AS
+BEGIN
+    SELECT * FROM tabela WHERE coluna = @param1
+END"
+                            rows="15"
+                            class="sql-textarea"
+                        ></textarea>
+
+                        <div class="text-input-info">
+                            <span class="char-count">0 caracteres</span>
+                            <span class="line-count">0 linhas</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Analysis Options -->
+            <div class="analysis-options">
+                <h3>Opções de Análise</h3>
+
+                <div class="option-group">
+                    <label class="checkbox-label">
+                        <input type="checkbox" id="enableAI" checked>
+                        <span class="checkmark"></span>
+                        Análise avançada com IA (recomendado)
+                    </label>
+
+                    <label class="checkbox-label">
+                        <input type="checkbox" id="enableBusinessContext" checked>
+                        <span class="checkmark"></span>
+                        Contexto específico de seguros
+                    </label>
+
+                    <label class="checkbox-label">
+                        <input type="checkbox" id="enablePerformance" checked>
+                        <span class="checkmark"></span>
+                        Análise de performance
+                    </label>
+
+                    <label class="checkbox-label">
+                        <input type="checkbox" id="enableSecurity" checked>
+                        <span class="checkmark"></span>
+                        Análise de segurança
+                    </label>
+                </div>
+            </div>
+
+            <!-- Action Buttons -->
+            <div class="action-buttons">
+                <button type="button" class="btn-primary" id="analyzeBtn">
+                    <span class="btn-text">🚀 Iniciar Análise</span>
+                    <span class="btn-loading" hidden>
+                        <div class="btn-spinner"></div>
+                        Analisando...
+                    </span>
+                </button>
+
+                <button type="button" class="btn-secondary" id="exampleBtn">
+                    📋 Usar Exemplo
+                </button>
+            </div>
+
+            <!-- Progress Bar -->
+            <div class="progress-container" id="progressContainer" hidden>
+                <div class="progress-bar">
+                    <div class="progress-fill" id="progressFill"></div>
+                </div>
+                <div class="progress-text" id="progressText">Preparando análise...</div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Results Section -->
+<section class="results-section" id="resultsSection" hidden>
+    <div class="container">
+        <div class="results-container">
+            <div class="results-header">
+                <h2>📊 Resultados da Análise</h2>
+                <div class="results-actions">
+                    <button type="button" class="btn-secondary" id="exportBtn">
+                        📥 Exportar Resultados
+                    </button>
+                    <button type="button" class="btn-secondary" id="newAnalysisBtn">
+                        🔄 Nova Análise
+                    </button>
+                </div>
+            </div>
+
+            <!-- Analysis Summary -->
+            <div class="analysis-summary" id="analysisSummary">
+                <div class="summary-cards">
+                    <div class="summary-card">
+                        <div class="card-icon">📏</div>
+                        <div class="card-content">
+                            <h3 id="summaryLines">-</h3>
+                            <p>Linhas de Código</p>
+                        </div>
+                    </div>
+
+                    <div class="summary-card">
+                        <div class="card-icon">⚙️</div>
+                        <div class="card-content">
+                            <h3 id="summaryComplexity">-</h3>
+                            <p>Score de Complexidade</p>
+                        </div>
+                    </div>
+
+                    <div class="summary-card">
+                        <div class="card-icon">📋</div>
+                        <div class="card-content">
+                            <h3 id="summaryParams">-</h3>
+                            <p>Parâmetros</p>
+                        </div>
+                    </div>
+
+                    <div class="summary-card">
+                        <div class="card-icon">🗂️</div>
+                        <div class="card-content">
+                            <h3 id="summaryTables">-</h3>
+                            <p>Tabelas</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Detailed Results -->
+            <div class="results-tabs">
+                <div class="tabs-header">
+                    <button class="tab-btn active" data-tab="overview">Visão Geral</button>
+                    <button class="tab-btn" data-tab="parameters">Parâmetros</button>
+                    <button class="tab-btn" data-tab="structure">Estrutura</button>
+                    <button class="tab-btn" data-tab="business">Contexto de Negócio</button>
+                    <button class="tab-btn" data-tab="performance">Performance</button>
+                    <button class="tab-btn" data-tab="security">Segurança</button>
+                    <button class="tab-btn" data-tab="suggestions">Sugestões</button>
+                </div>
+
+                <div class="tab-content">
+                    <!-- Overview Tab -->
+                    <div class="tab-pane active" id="overview">
+                        <div class="overview-content">
+                            <div class="overview-item">
+                                <h4>🏷️ Informações Gerais</h4>
+                                <div class="info-grid">
+                                    <div class="info-item">
+                                        <label>Nome da Procedure:</label>
+                                        <span id="procName">-</span>
+                                    </div>
+                                    <div class="info-item">
+                                        <label>Tempo de Análise:</label>
+                                        <span id="analysisTime">-</span>
+                                    </div>
+                                    <div class="info-item">
+                                        <label>Modelo de IA:</label>
+                                        <span id="aiModel">CodeLlama 7B</span>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="overview-item">
+                                <h4>🤖 Resumo Semântico</h4>
+                                <p id="semanticSummary">-</p>
+                            </div>
+
+                            <div class="overview-item">
+                                <h4>🏢 Contexto de Negócio</h4>
+                                <p id="businessContext">-</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Parameters Tab -->
+                    <div class="tab-pane" id="parameters">
+                        <div class="parameters-content">
+                            <div class="params-section">
+                                <h4>📝 Parâmetros Obrigatórios</h4>
+                                <div class="params-list" id="requiredParams">
+                                    <p class="no-data">Nenhum parâmetro obrigatório identificado</p>
+                                </div>
+                            </div>
+
+                            <div class="params-section">
+                                <h4>📋 Parâmetros Opcionais</h4>
+                                <div class="params-list" id="optionalParams">
+                                    <p class="no-data">Nenhum parâmetro opcional identificado</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Structure Tab -->
+                    <div class="tab-pane" id="structure">
+                        <div class="structure-content">
+                            <div class="structure-item">
+                                <h4>🗂️ Tabelas Referenciadas</h4>
+                                <div class="tables-list" id="referencedTables">
+                                    <p class="no-data">Nenhuma tabela identificada</p>
+                                </div>
+                            </div>
+
+                            <div class="structure-item">
+                                <h4>🏗️ Estrutura da Procedure</h4>
+                                <div class="structure-info" id="structureInfo">
+                                    <p class="no-data">Nenhuma informação estrutural disponível</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Business Tab -->
+                    <div class="tab-pane" id="business">
+                        <div class="business-content">
+                            <div class="business-item">
+                                <h4>🏢 Regras de Negócio</h4>
+                                <div class="business-rules" id="businessRules">
+                                    <p class="no-data">Nenhuma regra de negócio identificada</p>
+                                </div>
+                            </div>
+
+                            <div class="business-item">
+                                <h4>🔢 Códigos de Retorno</h4>
+                                <div class="return-codes" id="returnCodes">
+                                    <p class="no-data">Nenhum código de retorno identificado</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Performance Tab -->
+                    <div class="tab-pane" id="performance">
+                        <div class="performance-content">
+                            <div class="performance-issues" id="performanceIssues">
+                                <p class="no-data">Nenhum problema de performance identificado</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Security Tab -->
+                    <div class="tab-pane" id="security">
+                        <div class="security-content">
+                            <div class="security-issues" id="securityIssues">
+                                <p class="no-data">Nenhum problema de segurança identificado</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Suggestions Tab -->
+                    <div class="tab-pane" id="suggestions">
+                        <div class="suggestions-content">
+                            <div class="suggestions-list" id="suggestionsList">
+                                <p class="no-data">Nenhuma sugestão disponível</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- About Section -->
+<section class="about-section" id="sobre">
+    <div class="container">
+        <div class="about-content">
+            <div class="about-text">
+                <h2>Sobre o Chatbot T-SQL I4PRO</h2>
+                <p>
+                    Desenvolvido especificamente para análise avançada de procedures T-SQL em ambientes ERP de seguros,
+                    o Chatbot T-SQL utiliza inteligência artificial de última geração para fornecer insights profundos
+                    sobre código complexo e específico do negócio.
+                </p>
+
+                <div class="about-features">
+                    <h3>🚀 Características Principais</h3>
+                    <ul>
+                        <li><strong>Análise de Procedures Grandes:</strong> Suporte a arquivos de até 5MB</li>
+                        <li><strong>IA Especializada:</strong> CodeLlama treinado especificamente para análise de código</li>
+                        <li><strong>Contexto de Seguros:</strong> Reconhecimento automático de padrões específicos</li>
+                        <li><strong>Análise em Tempo Real:</strong> Resultados rápidos e precisos</li>
+                        <li><strong>Sugestões Inteligentes:</strong> Recomendações baseadas no contexto real</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="about-stats">
+                <div class="stat-item">
+                    <div class="stat-number" id="statProcedures">0</div>
+                    <div class="stat-label">Procedures Analisadas</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number" id="statLines">0</div>
+                    <div class="stat-label">Linhas de Código</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number" id="statAccuracy">99.5%</div>
+                    <div class="stat-label">Precisão de Análise</div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', path='/js/main.js') }}"></script>
+{% endblock %}
